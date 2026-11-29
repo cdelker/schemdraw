@@ -1184,7 +1184,7 @@ class BjtNpn2(Bjt2):
     def __init__(self, *, circle: Optional[bool] = None, **kwargs):
         super().__init__(circle=circle, **kwargs)
         self.segments.append(Segment([(0, 0), (bjt_width/2-bjt_diag_ofst, bjt_base_h)],
-                                     arrow='->',
+                                     arrow='<-',
                                      arrowwidth=self.params['arrowwidth'],
                                      arrowlength=self.params['arrowlength']))
 
@@ -1205,7 +1205,7 @@ class BjtPnp2(Bjt2):
         super().__init__(circle=circle, **kwargs)
         self.segments.append(Segment([(bjt_width/2+bjt_diag_ofst, bjt_base_h),
                                       (bjt_width, 0)],
-                                     arrow='->',
+                                     arrow='<-',
                                      arrowwidth=self.params['arrowwidth'],
                                      arrowlength=self.params['arrowlength']))
         self.anchors['icollector'], self.anchors['iemitter'] = self.anchors['iemitter'], self.anchors['icollector']

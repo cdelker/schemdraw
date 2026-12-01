@@ -211,12 +211,14 @@ def mathtextsvg(text: str) -> ET.Element:
                     chrs = ''.join([numsubscripts[c] for c in chrs])
                     t = t.replace(sup, chrs)
                 else:
-                    t = t.replace(sup, f'<tspan baseline-shift="-2" font-size="smaller">{chrs}</tspan>')
+                    t = t.replace(sup, f'<tspan dy="0.25em" font-size="smaller">{chrs}</tspan>'
+                                       f'<tspan dy="-0.25em" font-size="smaller" textLength="0"> </tspan>')
         # Find subscripts single char
         sups = re.split(r'(\_.)', t)
         for sup in sups:
             if sup.startswith('_'):
-                t = t.replace(sup, fr'<tspan baseline-shift="-2" font-size="smaller">{sup[1]}</tspan>')
+                t = t.replace(sup, fr'<tspan dy="0.25em" font-size="smaller">{sup[1]}</tspan>'
+                                   fr'<tspan dy="-0.25em" font-size="smaller" textLength="0"> </tspan>')
 
         # \sqrt
         sups = re.split(r'(\\sqrt{.*})', t)
